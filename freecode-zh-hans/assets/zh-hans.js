@@ -57,6 +57,7 @@
     [/^Update available$/i, '有可用更新'],
     [/^Update available:\s*(.+)$/i, '有可用更新：$1'],
     [/^New chat in\s+(.+)$/i, '在 $1 中新建对话'],
+    [/^What should we build in\s*$/i, '你想构建什么，'],
     [/^Approval mode:\s*(.+)$/i, '审批模式：$1'],
     [/^(\d+)\s*updates? available$/i, '$1 项更新可用']
   ];
@@ -108,6 +109,7 @@
 
   function doTextNode(node) {
     var v = node.nodeValue;
+    if (v === '?' && node.parentNode && /^你想构建什么，/.test(node.parentNode.textContent || '')) { node.nodeValue = '？'; return; }
     if (!v || v.length > 600) return;
     if (!/[A-Za-z]/.test(v)) return;
     var nv = translateString(v);
